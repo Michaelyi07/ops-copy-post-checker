@@ -37,6 +37,13 @@ def test_short_link_domain_is_error():
     assert len(issues) >= 1 and all(i.severity == "error" for i in issues)
 
 
+def test_numbers_and_version_strings_are_not_urls():
+    # bare-domain branch requires >=2 letters after the final dot;
+    # {{signup_link}} has no dotted segment
+    for text in ("圆周率是 3.14", "版本 v1.0 上线", "入口 {{signup_link}}"):
+        assert _url_issues("red", {"title": text}) == []
+
+
 # ---- negative cases (no URL -> no issue) ----
 
 def test_signup_link_variable_is_not_a_url():

@@ -6,6 +6,6 @@
 [PASS] AC4 config-only limit change takes effect
        before=[], after=["LintIssue(code='CHANNEL_LIMIT_EXCEEDED', severity='error', path='title', message='limit 10 exceeded, actual 15')"]
 [PASS] AC1 pytest suite green
-       exit=0, tail=58 passed in 1.83s
+       exit=0, tail=59 passed in 1.51s
 ============================================================
 ALL GATES: PASS

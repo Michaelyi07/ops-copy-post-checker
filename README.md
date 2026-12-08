@@ -30,7 +30,7 @@ Unknown channels: content-level rules (1, 3, 5, 6) still run; field-based rules 
 | `src/ops_copy_linter/linter.py` | `LintIssue` dataclass + `OpsCopyLinter` + the 6 rules |
 | `config/ops/lint_rules.yaml` | channel limits + rule parameters (limits, toggles, severities, allowlist, emoji max) |
 | `config/ops/forbidden_words.txt` | superlative word list, one word per line, `#` comments |
-| `tests/` | 58 pytest cases across 8 files, parametrized positive/negative per rule |
+| `tests/` | 59 pytest cases across 8 files, parametrized positive/negative per rule |
 | `verify_gates.py` | per-AC mechanical gate assertions |
 | `evidence/` | recorded real command outputs |
 
