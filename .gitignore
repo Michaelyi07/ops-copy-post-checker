@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+solution_text.txt
+precheck_bak/
+evidence/precheck_result_*.json
+evidence/waiter_result_*.json

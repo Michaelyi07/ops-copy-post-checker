@@ -1,0 +1,22 @@
+# forbidden_words.txt — advertising-law superlative words, one word per line.
+# Lines starting with # are comments. Edit freely; the linter reloads this
+# file on every check() call.
+# CJK words match by substring; ASCII words match on word boundaries
+# (case-insensitive).
+最
+第一
+顶级
+国家级
+唯一
+最佳
+最好
+最强
+最低价
+绝无仅有
+史无前例
+万能
+全网最低
+销量冠军
+top-tier
+best
+cheapest

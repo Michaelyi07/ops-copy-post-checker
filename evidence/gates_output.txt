@@ -1,0 +1,11 @@
+============================================================
+[PASS] AC2 red title 21 chars -> error, path=title
+       len=21, issues=["LintIssue(code='CHANNEL_LIMIT_EXCEEDED', severity='error', path='title', message='limit 20 exceeded, actual 21')"]
+[PASS] AC3 signup_link clean, event_title error
+       clean=[], dirty=["LintIssue(code='RESIDUAL_PLACEHOLDER', severity='error', path='content', message='unrendered template variable: {{event_title}}')"]
+[PASS] AC4 config-only limit change takes effect
+       before=[], after=["LintIssue(code='CHANNEL_LIMIT_EXCEEDED', severity='error', path='title', message='limit 10 exceeded, actual 15')"]
+[PASS] AC1 pytest suite green
+       exit=0, tail=58 passed in 1.83s
+============================================================
+ALL GATES: PASS

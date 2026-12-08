@@ -1,0 +1,60 @@
+# lint_rules.yaml — all thresholds and rule parameters live here.
+# Edit this file (or point the OPS_COPY_LINTER_RULES env var at another copy)
+# and the new limits take effect on the next check() call — zero code changes.
+#
+# Channel keys map to business channels:
+#   wechat_mp   = 公众号 (WeChat Official Account)
+#   red         = 小红书 (Xiaohongshu/RED)
+#   community   = 社群 (community short copy)
+#   subscription= 订阅消息 (subscription message)
+
+channels:
+  wechat_mp:
+    fields:
+      title: {max_chars: 64}
+      summary: {max_chars: 120}
+  red:
+    fields:
+      title: {max_chars: 20}
+      body: {max_chars: 1000}
+    lists:
+      topic_tags: {max_count: 10}
+  community:
+    fields:
+      content: {max_chars: 300}
+  subscription:
+    # wildcard: every top-level string field is limited to max_chars
+    fields:
+      "*": {max_chars: 20}
+
+rules:
+  superlative_words:
+    enabled: true
+    severity: error
+    # word list is loaded from forbidden_words.txt next to this file
+    # (override with the OPS_COPY_LINTER_FORBIDDEN_WORDS env var)
+
+  channel_limits:
+    enabled: true
+    severity: error
+
+  residual_placeholders:
+    enabled: true
+    severity: error
+    # desensitization placeholders like [[PHONE_1]] and unrendered {{variables}}
+    # are errors, except allowlisted variables
+    allowlist:
+      - signup_link
+
+  fabricated_numbers:
+    enabled: true
+    severity: warn
+
+  emoji:
+    enabled: true
+    severity: warn
+    max_count: 8
+
+  url_present:
+    enabled: true
+    severity: error
