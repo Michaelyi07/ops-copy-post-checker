@@ -40,7 +40,7 @@ Both config files are **re-read on every `check()` call**: edit them and the new
 
 | AC | Where |
 |---|---|
-| 1. Each of the 6 rule categories has positive and negative unit test cases, all pass | `tests/test_rule1..6_*.py` — every rule file has both violation cases (positive) and clean-copy cases (negative), ≥2 each |
+| 1. Each of the 6 rule categories has positive and negative unit test cases, all pass | tests/test_rule1_superlative.py .. tests/test_rule6_urls.py — every rule file has both violation cases (positive) and clean-copy cases (negative), ≥2 each |
 | 2. 21-character Xiaohongshu title returns error with path pointing at the title field | `tests/test_rule2_channel_limits.py::test_red_title_21_chars_error_and_path_points_to_title` |
 | 3. `{{signup_link}}` raises nothing; unrendered `{{event_title}}` raises error | `tests/test_rule3_placeholders.py::test_signup_link_does_not_throw_any_error`, `::test_signup_link_vs_event_title_contrast` |
 | 4. Editing the character limit in the config file takes effect with no code change | `tests/test_config_reload.py` — the YAML is rewritten between two `check()` calls on the same linter instance |
